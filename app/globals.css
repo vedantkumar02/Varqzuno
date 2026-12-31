@@ -192,3 +192,97 @@
     }
   }
 }
+
+/* Subtle looping animations for the landing page feature mocks. */
+@keyframes mock-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes mock-cursor-canvas {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-110px, -18px);
+  }
+  66% {
+    transform: translate(-52px, -96px);
+  }
+}
+
+@keyframes mock-cursor-board {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(-108px, -14px);
+  }
+  70% {
+    transform: translate(-64px, -68px);
+  }
+}
+
+@keyframes mock-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mock-node-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 24px -8px oklch(0.74 0.16 55 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 32px -4px oklch(0.74 0.16 55 / 0.85);
+  }
+}
+
+@keyframes mock-doc-scan {
+  0%,
+  15% {
+    opacity: 0.45;
+  }
+  40%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-mock-dash {
+    animation: mock-dash 1.6s linear infinite;
+  }
+
+  .animate-mock-cursor-canvas {
+    animation: mock-cursor-canvas 7s ease-in-out infinite;
+  }
+
+  .animate-mock-cursor-board {
+    animation: mock-cursor-board 8s ease-in-out infinite;
+  }
+
+  .animate-mock-caret {
+    animation: mock-caret 1s steps(1) infinite;
+  }
+
+  .animate-mock-node-pulse {
+    animation: mock-node-pulse 3.2s ease-in-out infinite;
+  }
+
+  .animate-mock-doc-scan {
+    animation: mock-doc-scan 3.6s ease-in-out infinite;
+  }
+}

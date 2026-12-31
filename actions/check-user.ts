@@ -12,4 +12,15 @@ export async function checkUser() {
   });
 
   if (existing) return existing;
+
+  const create = await prisma.user.create({
+    data: {
+      clerkId: checkUser.id,
+      email: checkUser.emailAddresses[0].emailAddress,
+      name: `${checkUser.firstName} ${checkUser.lastName}`.trim() || "",
+      imageUrl: checkUser.imageUrl,
+    },
+  });
+
+  return create;
 }
